@@ -1,0 +1,24 @@
+services:
+  api:
+    build: .
+    container_name: news-analyst-api
+    ports:
+      - "8000:8000"
+    environment:
+      - OLLAMA_BASE_URL=http://host.docker.internal:11434
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    volumes:
+      - ./mlruns:/app/mlruns
+    command: uvicorn api.main:app --host 0.0.0.0 --port 8000
+
+  dashboard:
+    build: .
+    container_name: news-analyst-dashboard
+    ports:
+      - "8501:8501"
+    depends_on:
+      - api
+    environment:
+      - WS_URL=ws://api:8000/ws/analyze
+    command: streamlit run dashboard/app.py --server.address=0.0.0.0 --server.port=8501

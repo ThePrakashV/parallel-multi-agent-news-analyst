@@ -1,0 +1,12 @@
+venv/
+__pycache__/
+*.pyc
+.git/
+.gitignore
+mlruns/
+logs/
+data/raw/
+data/processed/
+data/faiss_index/
+*.md
+.env

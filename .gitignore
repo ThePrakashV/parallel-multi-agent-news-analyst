@@ -1,0 +1,13 @@
+venv/
+__pycache__/
+*.pyc
+.env
+mlruns/
+logs/
+data/raw/
+data/processed/
+data/faiss_index/
+docker_build_log.txt
+requirements_clean.txt
+*.egg-info/
+.DS_Store
